@@ -77,6 +77,10 @@
           <i data-lucide="github" class="w-4 h-4"></i>
           <span>GitHub</span>
         </a>
+        <button id="open-contact-nav" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-400/40 bg-amber-400/10 text-amber-200 font-semibold text-xs sm:text-sm hover:bg-amber-400/20 transition-colors">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          <span>Contact</span>
+        </button>
         <a href="#prompts" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm hover:bg-cyan-300 transition-colors">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
           <span>Free AI Prompts</span>
@@ -161,6 +165,9 @@
                 <button type="button" data-shape="torus" class="shape-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10">Orbit</button>
                 <button type="button" data-shape="octahedron" class="shape-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10">Pulse</button>
                 <button type="button" id="toggle-wireframe" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-amber-400/40 text-amber-300 hover:bg-amber-400/10">Wireframe</button>
+                <button type="button" data-theme="cyan" aria-label="Cyan 3D Theme" class="theme-dot w-5 h-5 rounded-full bg-cyan-400 ring-2 ring-white/80 ml-1"></button>
+                <button type="button" data-theme="gold" aria-label="Gold 3D Theme" class="theme-dot w-5 h-5 rounded-full bg-amber-400 opacity-70 hover:opacity-100"></button>
+                <button type="button" data-theme="emerald" aria-label="Emerald 3D Theme" class="theme-dot w-5 h-5 rounded-full bg-emerald-400 opacity-70 hover:opacity-100"></button>
               </div>
             </div>
             <div id="hero-canvas-wrap" class="relative w-full h-72 sm:h-80 lg:h-96 rounded-xl overflow-hidden bg-[#060A15] mt-3">
@@ -230,6 +237,36 @@
           </div>
         </div>
 
+        <!-- Interactive Prompt Customizer -->
+        <div class="glass-panel rounded-2xl p-5 mb-6 border border-cyan-400/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="wand-2" class="w-4 h-4 text-cyan-300"></i>
+              <h3 class="text-sm sm:text-base font-bold text-white">Live AI Prompt Customizer</h3>
+            </div>
+            <span class="text-xs font-mono-code text-slate-400">Saved: <strong id="saved-count" class="text-amber-300">0</strong></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <select id="custom-goal" aria-label="Prompt Goal" class="px-3 py-2.5 rounded-xl bg-[#0A1020] border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+              <option value="3D Portfolio Website">3D Portfolio Website</option>
+              <option value="YouTube Short Script">YouTube Short Script</option>
+              <option value="AI Brand Visuals">AI Brand Visuals</option>
+              <option value="Python Automation">Python Automation</option>
+            </select>
+            <select id="custom-tone" aria-label="Prompt Tone" class="px-3 py-2.5 rounded-xl bg-[#0A1020] border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+              <option value="Tanglish Creator">Tanglish Creator</option>
+              <option value="Pro English">Pro English</option>
+              <option value="Minimalist Tech">Minimalist Tech</option>
+            </select>
+            <input id="custom-niche" type="text" placeholder="Your topic (e.g. Resume, SaaS, Book)..." class="px-3 py-2.5 rounded-xl bg-[#0A1020] border border-white/15 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400" />
+            <button id="generate-custom-prompt" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm hover:bg-amber-200 transition-colors">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Generate &amp; Copy</span>
+            </button>
+          </div>
+          <div id="custom-prompt-output" class="mt-3 p-3 rounded-xl bg-[#070B16] border border-white/10 text-xs font-mono-code text-cyan-200 leading-relaxed">Select a goal and tone above to generate a custom AI prompt instantly.</div>
+        </div>
+
         <!-- Search & Category Controls -->
         <div class="flex flex-col sm:flex-row gap-3 mb-6">
           <div class="relative flex-1">
@@ -289,6 +326,34 @@
       <p id="modal-book-meta" class="text-xs font-mono-code text-amber-300 mt-1"></p>
       <p id="modal-book-blurb" class="text-sm text-slate-300 leading-relaxed mt-4"></p>
       <div id="modal-book-specs" class="mt-4 pt-4 border-t border-white/10 grid grid-cols-2 gap-2 text-xs text-slate-300"></div>
+    </div>
+  </div>
+
+  <!-- Contact / Hire Me Modal -->
+  <div id="contact-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="glass-panel rounded-2xl max-w-md w-full p-6 border border-cyan-400/30 shadow-2xl relative">
+      <button id="close-contact-btn" type="button" aria-label="Close contact modal" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <span class="gold-pill px-2.5 py-0.5 rounded-full text-xs font-bold font-mono-code">OPEN FOR COLLABS &amp; TECH ROLES</span>
+      <h3 id="contact-modal-title" class="text-xl font-extrabold text-white mt-3">Contact Vishalkumar D</h3>
+      <p class="text-xs text-slate-300 mt-1">Automation engineering, AI workflows, or A.K. Raman book inquiries.</p>
+      <div class="mt-4 space-y-2.5">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-[#070B16] border border-white/10">
+          <span class="text-xs font-mono-code text-cyan-300">grvjvishal@gmail.com</span>
+          <button id="copy-email-btn" type="button" class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-xs font-bold hover:bg-cyan-300">Copy</button>
+        </div>
+        <div class="flex gap-2">
+          <a href="mailto:grvjvishal@gmail.com?subject=Portfolio%20Inquiry" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs hover:bg-cyan-300">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>Send Email</span>
+          </a>
+          <a href="https://github.com/grvjvishal" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-xs hover:bg-white/10">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -440,6 +505,16 @@
       let promptQuery = "";
       let activeBookStatus = "all";
       let toastTimer = null;
+      let savedPrompts = [];
+      try {
+        savedPrompts = JSON.parse(localStorage.getItem("wt_saved_prompts") || "[]");
+        if (!Array.isArray(savedPrompts)) savedPrompts = [];
+      } catch (e) { savedPrompts = []; }
+
+      function updateSavedCounter() {
+        const el = document.getElementById("saved-count");
+        if (el) el.textContent = String(savedPrompts.length);
+      }
 
       // Helper: Toast
       function showToast(message) {
@@ -542,10 +617,15 @@
               <div class="mt-3 p-3.5 rounded-xl bg-[#070B16] border border-white/10 text-xs sm:text-sm text-slate-300 font-mono-code leading-relaxed">${item.prompt}</div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <button type="button" data-copy-id="${item.id}" class="copy-prompt-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-xs hover:bg-cyan-300 transition-colors">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>Copy Prompt</span>
-              </button>
+              <div class="flex items-center gap-2">
+                <button type="button" data-copy-id="${item.id}" class="copy-prompt-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyan-400 text-slate-950 font-bold text-xs hover:bg-cyan-300 transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy Prompt</span>
+                </button>
+                <button type="button" data-save-id="${item.id}" aria-label="Save prompt" class="save-prompt-btn p-2 rounded-lg border ${savedPrompts.includes(item.id) ? "border-amber-300 bg-amber-300/20 text-amber-300" : "border-white/15 bg-white/5 text-slate-300 hover:text-amber-300"} transition-colors">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
               <a href="${item.ytUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/5 text-slate-200 text-xs font-semibold hover:bg-white/10 transition-colors">
                 <i data-lucide="play-circle" class="w-3.5 h-3.5 text-rose-400"></i>
                 <span>Watch on YouTube</span>
@@ -716,6 +796,23 @@
           });
         });
 
+        const themeColors = {
+          cyan: { main: 0x00E5FF, ring: 0xFFD60A },
+          gold: { main: 0xFFD60A, ring: 0x00E5FF },
+          emerald: { main: 0x34D399, ring: 0xFFD60A }
+        };
+        document.querySelectorAll(".theme-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            const t = themeColors[dot.getAttribute("data-theme")];
+            if (t) {
+              material.color.setHex(t.main);
+              ringMat.color.setHex(t.ring);
+            }
+            document.querySelectorAll(".theme-dot").forEach((d) => d.classList.remove("ring-2", "ring-white/80"));
+            dot.classList.add("ring-2", "ring-white/80");
+          });
+        });
+
         const wireBtn = document.getElementById("toggle-wireframe");
         if (wireBtn) {
           wireBtn.addEventListener("click", () => {
@@ -853,11 +950,79 @@
           if (e.key === "Escape") closeBookModal();
         });
 
+        // Bookmark Prompt Toggle
+        if (promptsGrid) {
+          promptsGrid.addEventListener("click", (e) => {
+            const saveBtn = e.target.closest(".save-prompt-btn");
+            if (!saveBtn) return;
+            const id = saveBtn.getAttribute("data-save-id");
+            if (savedPrompts.includes(id)) {
+              savedPrompts = savedPrompts.filter((x) => x !== id);
+              showToast("Removed from saved");
+            } else {
+              savedPrompts.push(id);
+              showToast("Prompt bookmarked!");
+            }
+            try { localStorage.setItem("wt_saved_prompts", JSON.stringify(savedPrompts)); } catch (err) {}
+            updateSavedCounter();
+            renderPrompts();
+          });
+        }
+
+        // Custom Prompt Generator
+        const genBtn = document.getElementById("generate-custom-prompt");
+        if (genBtn) {
+          genBtn.addEventListener("click", () => {
+            const goal = document.getElementById("custom-goal").value;
+            const tone = document.getElementById("custom-tone").value;
+            const niche = (document.getElementById("custom-niche").value || "AI & Automation").trim();
+            const generated = `Create a ${goal} focused on "${niche}" in a ${tone} style. Keep the hook under 3 seconds, use clean modular structure, dark-navy (#0A1020) + cyan (#00E5FF) aesthetics, and end with a clear 1-word CTA.`;
+            const out = document.getElementById("custom-prompt-output");
+            if (out) out.textContent = generated;
+            copyText(generated);
+          });
+        }
+
+        // Contact Modal
+        const contactModal = document.getElementById("contact-modal");
+        const openContactBtn = document.getElementById("open-contact-nav");
+        const closeContactBtn = document.getElementById("close-contact-btn");
+        const copyEmailBtn = document.getElementById("copy-email-btn");
+        if (openContactBtn && contactModal) {
+          openContactBtn.addEventListener("click", () => contactModal.classList.remove("hidden"));
+        }
+        if (closeContactBtn && contactModal) {
+          closeContactBtn.addEventListener("click", () => contactModal.classList.add("hidden"));
+        }
+        if (contactModal) {
+          contactModal.addEventListener("click", (e) => {
+            if (e.target === contactModal) contactModal.classList.add("hidden");
+          });
+        }
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener("click", () => copyText("grvjvishal@gmail.com"));
+        }
+
         // Initial Renders
+        updateSavedCounter();
         renderProjects();
         renderPrompts();
         renderBooks();
         init3DHero();
+
+        // Optional live prompts.json auto-sync when hosted on GitHub Pages
+        if (window.location.protocol.startsWith("http")) {
+          fetch("./prompts.json")
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data) => {
+              if (Array.isArray(data) && data.length > 0) {
+                PROMPTS.length = 0;
+                data.forEach((item) => PROMPTS.push(item));
+                renderPrompts();
+              }
+            })
+            .catch(() => {});
+        }
       });
     })();
   </script>
